@@ -1,0 +1,29 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Audiobook Info</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+
+<div class="container">
+    {% if error %}
+        <p>{{ error }}</p>
+    {% else %}
+        <h1>Audiobook Loaded</h1>
+
+        <div class="info-box">
+            <p><strong>File:</strong> {{ pdf_name }}</p>
+            <p><strong>Total Pages:</strong> {{ total_pages }}</p>
+        </div>
+    {% endif %}
+
+    <div class="actions">
+        <a href="/read/" class="action-btn">Start Reading</a>
+        <a href="/" class="secondary">Back Home</a>
+    </div>
+</div>
+
+</body>
+</html>

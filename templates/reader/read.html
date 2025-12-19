@@ -1,0 +1,32 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Audiobook Reader</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+
+<div class="container">
+    <h2>Reading Audiobook</h2>
+
+    <div class="progress">
+        Page {{ current_page }} of {{ total_pages }}
+    </div>
+
+    {% if audio_file %}
+        <audio controls autoplay>
+            <source src="{{ audio_file }}" type="audio/wav">
+            Your browser does not support audio playback.
+        </audio>
+    {% endif %}
+
+    <div class="actions">
+        <a href="{% url 'read_page' %}">Read Next</a>
+        <a href="{% url 'home' %}" class="secondary">Back Home</a>
+    </div>
+</div>
+
+</body>
+</html>

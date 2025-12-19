@@ -1,0 +1,37 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Audiobook Reader</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+
+<div class="container">
+    <h1>Welcome to Audiobook Reader</h1>
+
+    <div class="section">
+        <a href="{% url 'upload_pdf' %}" class="action-btn">Upload a PDF</a>
+    </div>
+
+    {% if audiobook %}
+        <h2>Latest Audiobook:</h2>
+        <p><strong>File:</strong> {{ audiobook.pdf.name }}</p>
+        <p><strong>Total Pages:</strong> {{ total_pages }}</p>
+        <p><strong>Current Page:</strong> {{ audiobook.current_page }}</p>
+
+        <div class="actions">
+            <a href="{% url 'read_page' %}">Read Next Page</a>
+            <form method="post" action="{% url 'jump_to_page' %}" style="display:inline;">
+                {% csrf_token %}
+                <input type="number" name="page_number" placeholder="Jump to page" min="1" max="{{ total_pages }}">
+                <button type="submit">Go</button>
+            </form>
+            <a href="{% url 'reset_progress' %}" class="secondary">Reset Progress</a>
+        </div>
+    {% endif %}
+</div>
+
+</body>
+</html>
